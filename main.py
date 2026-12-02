@@ -39,6 +39,14 @@ def main() -> None:
     # sebagai uid 65534. chmod hanya FILE-nya, bukan folder /output.
     os.chmod(OUTPUT_FILE, 0o644)
 
+    # Self-test: baca lagi dari disk dan pastikan isinya byte-per-byte
+    # sama dengan kalimatnya, supaya kesalahan tulis ketahuan di sini,
+    # bukan di tangan penilai.
+    written = OUTPUT_FILE.read_bytes()
+    if written != data:
+        raise SystemExit("entry.txt on disk does not match the line")
+    print(f"entry.txt: {len(text)} characters, {len(data)} bytes, OK")
+
 
 if __name__ == "__main__":
     main()
